@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kmt_land_properties"
+version = "1.0.0"
+description = "منصة عقارية ذكية متكاملة (KMT Land Properties)"
+authors = [
+    { name = "همسة مجدي", email = "hamsamagdi@gmail.com" }
+]
+maintainers = [
+    { name = "همسة مجدي", email = "hamsamagdi@gmail.com" }
+]
+license = { text = "BSD-3-Clause" }
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "fastapi==0.110.0",
+    "uvicorn==0.29.0",
+    "sqlalchemy==2.0.30",
+    "alembic==1.13.1",
+    "pydantic==2.7.1",
+    "python-multipart==0.0.9",
+    "requests==2.31.0",
+    "psutil==7.0.0",
+]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10"
+]]

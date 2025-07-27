@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Property AI Description & Telegram Notify",
+    "nodes": [
+      {
+        "parameters": { "path": "/api/properties" },
+        "name": "HTTP Property Add",
+        "type": "n8n-nodes-base.httpRequest"
+      },
+      {
+        "parameters": { "chatId": "YOUR_TELEGRAM_CHAT_ID", "text": "تم إضافة عقار جديد 🚀" },
+        "name": "Telegram Notify",
+        "type": "n8n-nodes-base.telegram"
+      }
+    ]
+  }
+]

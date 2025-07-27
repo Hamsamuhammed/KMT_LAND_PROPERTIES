@@ -1,0 +1,1 @@
+0 2 * * * /home/userland/KMT_LAND_PROPERTIES/backend/scripts/daily_backup_loop.sh >> /home/userland/KMT_LAND_PROPERTIES/logs/backup.log 2>&1

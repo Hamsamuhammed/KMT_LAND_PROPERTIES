@@ -1,0 +1,1 @@
+0 2 * * * /bin/bash /full/path/to/backend/scripts/run_all.sh >> /full/path/to/logs/auto.log 2>&1

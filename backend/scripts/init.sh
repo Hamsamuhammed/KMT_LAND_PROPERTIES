@@ -1,0 +1,38 @@
+mkdir -p KMT_LAND_PROPERTIES_realestate/app/routers
+mkdir -p KMT_LAND_PROPERTIES_realestate/app/schemas
+mkdir -p KMT_LAND_PROPERTIES_realestate/app/crud
+mkdir -p KMT_LAND_PROPERTIES_realestate/app/security
+mkdir -p KMT_LAND_PROPERTIES_realestate/app/utils
+mkdir -p KMT_LAND_PROPERTIES_realestate/scripts
+mkdir -p KMT_LAND_PROPERTIES_realestate/data
+mkdir -p KMT_LAND_PROPERTIES_realestate/logs
+mkdir -p KMT_LAND_PROPERTIES_realestate/tests
+
+touch KMT_LAND_PROPERTIES_realestate/app/__init__.py
+touch KMT_LAND_PROPERTIES_realestate/app/main.py
+touch KMT_LAND_PROPERTIES_realestate/app/routers/__init__.py
+touch KMT_LAND_PROPERTIES_realestate/app/routers/user.py
+touch KMT_LAND_PROPERTIES_realestate/app/routers/property.py
+touch KMT_LAND_PROPERTIES_realestate/app/routers/ai.py
+touch KMT_LAND_PROPERTIES_realestate/app/schemas/__init__.py
+touch KMT_LAND_PROPERTIES_realestate/app/schemas/user.py
+touch KMT_LAND_PROPERTIES_realestate/app/schemas/property.py
+touch KMT_LAND_PROPERTIES_realestate/app/crud/__init__.py
+touch KMT_LAND_PROPERTIES_realestate/app/crud/user.py
+touch KMT_LAND_PROPERTIES_realestate/app/crud/property.py
+touch KMT_LAND_PROPERTIES_realestate/app/security/__init__.py
+touch KMT_LAND_PROPERTIES_realestate/app/security/firewall.py
+touch KMT_LAND_PROPERTIES_realestate/app/security/hash.py
+touch KMT_LAND_PROPERTIES_realestate/app/utils/__init__.py
+touch KMT_LAND_PROPERTIES_realestate/app/utils/logging.py
+touch KMT_LAND_PROPERTIES_realestate/scripts/ai_chat.py
+touch KMT_LAND_PROPERTIES_realestate/scripts/admin_panel.py
+touch KMT_LAND_PROPERTIES_realestate/scripts/backup.sh
+touch KMT_LAND_PROPERTIES_realestate/scripts/auto_update.py
+touch KMT_LAND_PROPERTIES_realestate/scripts/auto_repair.py
+touch KMT_LAND_PROPERTIES_realestate/scripts/recommendation.py
+touch KMT_LAND_PROPERTIES_realestate/requirements.txt
+touch KMT_LAND_PROPERTIES_realestate/.env
+touch KMT_LAND_PROPERTIES_realestate/CHANGELOG.txt
+touch KMT_LAND_PROPERTIES_realestate/README.md
+touch KMT_LAND_PROPERTIES_realestate/tests/test_main.py

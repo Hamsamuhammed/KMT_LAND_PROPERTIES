@@ -1,0 +1,54 @@
+import streamlit as st
+from utils.stats_dashboard import (
+    get_main_stats,
+    area_distribution,
+    offer_distribution,
+    meter_price_distribution,
+    client_interest
+)
+import pandas as pd
+
+st.header("📊 لوحة تحكم KMT Land الذكية")
+
+# بيانات مؤقتة للتجربة (تقدر تربطهم بقاعدة بياناتك الحقيقية أو Google Sheets)
+properties = [
+    {"area": "العلمين", "price": 2700000},
+    {"area": "الشيخ زايد", "price": 3400000},
+    {"area": "العلمين", "price": 2800000},
+    {"area": "القاهرة الجديدة", "price": 4100000},
+    {"area": "القاهرة الجديدة", "price": 4200000},
+]
+users = [
+    {"name": "عميل 1", "interest": "فيلا"},
+    {"name": "عميل 2", "interest": "شقة"},
+    {"name": "عميل 3", "interest": "شقة"},
+    {"name": "عميل 4", "interest": "فيلا"},
+]
+offers = [
+    {"title": "عرض الصيف", "active": True},
+    {"title": "خصم الكاش", "active": False},
+    {"title": "استلام فوري", "active": True},
+]
+
+stats = get_main_stats(properties, users, offers)
+st.subheader("إحصائيات رئيسية")
+st.json(stats)
+
+st.subheader("توزيع العقارات حسب المناطق")
+st.bar_chart(pd.Series(area_distribution(properties)))
+
+st.subheader("متوسط سعر المتر حسب كل منطقة")
+st.bar_chart(pd.Series(meter_price_distribution(properties)))
+
+st.subheader("توزيع العروض")
+st.bar_chart(pd.Series(offer_distribution(offers)))
+
+st.subheader("اهتمامات العملاء")
+st.bar_chart(pd.Series(client_interest(users)))
+
+if st.button("تصدير كـ Excel"):
+    df = pd.DataFrame(properties)
+    df.to_excel("properties_export.xlsx", index=False)
+    st.success("تم تصدير كل العقارات إلى Excel بنجاح!")
+
+# يمكنك إضافة روابط نشر تلقائي أو تحليل AI أو تصدير PDF بضغط زر واحدة لاحقًا.

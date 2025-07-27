@@ -1,0 +1,64 @@
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+.env
+.env.*
+.venv/
+venv/
+dist/
+build/
+.eggs/
+*.egg-info/
+migrations/
+alembic/
+
+# ===== Node.js / Next.js =====
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.next/
+out/
+coverage/
+*.log
+
+# ===== VSCode & IDEs =====
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# ===== OS / System Files =====
+.DS_Store
+Thumbs.db
+
+# ===== Logs & Backups =====
+logs/
+*.log
+backups/
+backup/
+*.bak
+*.tar.gz
+*.zip
+
+# ===== Frontend Build =====
+build/
+public/static/
+package-lock.json
+yarn.lock
+
+# ===== Custom / Sensitive =====
+config.json
+secrets.json
+google-credentials.json
+openai_api_key.txt
+telegram_token.txt
+whatsapp_api_key.txt
+
+# ===== Others =====
+nohup.out
+
+# ===== UserLand =====
+*.swp

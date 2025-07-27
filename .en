@@ -1,0 +1,2 @@
+DATABASE_URL=sqlite:///./data/KMT_LAND_PROPERTIES.db
+SECRET_KEY=your-super-secret-key
