@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Comprehensive .gitignore Template
 
 # Dependency Directories
@@ -100,11 +101,16 @@ htmlcov/
 
 # Compiled Source
 =======
+=======
+>>>>>>> 6e1968961f51f015481aa78f1c247db86247723a
 *.temp*
 
 # Compiled source #
 ###################
+<<<<<<< HEAD
 >>>>>>> 7455b24481ba16d619743902e6e62628f255481d
+=======
+>>>>>>> 6e1968961f51f015481aa78f1c247db86247723a
 *.com
 *.class
 *.dll
@@ -112,6 +118,7 @@ htmlcov/
 *.o
 *.so
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 # Backup Files
 *.bak
@@ -143,11 +150,16 @@ vendor/
 
 # Compressed Files (optional)
 =======
+=======
+>>>>>>> 6e1968961f51f015481aa78f1c247db86247723a
 # Packages #
 ############
 # it's better to unpack these files and commit the raw source
 # git has its own built in compression methods
+<<<<<<< HEAD
 >>>>>>> 7455b24481ba16d619743902e6e62628f255481d
+=======
+>>>>>>> 6e1968961f51f015481aa78f1c247db86247723a
 *.7z
 *.dmg
 *.gz
@@ -157,7 +169,10 @@ vendor/
 *.tar
 *.zip
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 6e1968961f51f015481aa78f1c247db86247723a
 
 # Logs and databases #
 ######################
@@ -176,8 +191,12 @@ ehthumbs.db
 Thumbs.db
 .actrc*
 
+<<<<<<< HEAD
 __pycache__/
 >>>>>>> 7455b24481ba16d619743902e6e62628f255481d
 Miniconda3-latest-Linux-x86_64.sh
 Miniconda3-latest-Linux-x86_64.sh
 Miniconda3-latest-Linux-x86_64.sh
+=======
+__pycache__/
+>>>>>>> 6e1968961f51f015481aa78f1c247db86247723a
