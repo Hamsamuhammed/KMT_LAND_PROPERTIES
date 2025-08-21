@@ -1,0 +1,5 @@
+[
+  { "id":"p1", "title":"Apartment 120m New Cairo", "location":"New Cairo", "type":"apartment", "status":"sale", "price":3500000, "images":[], "description":"Cozy 2BR near services" },
+  { "id":"p2", "title":"Villa 300m October", "location":"6th of October", "type":"villa", "status":"rent", "price":65000, "images":[], "description":"Standalone with garden" },
+  { "id":"p3", "title":"Office 90m Maadi", "location":"Maadi", "type":"office", "status":"rent", "price":25000, "images":[], "description":"Ready to move" }
+]
