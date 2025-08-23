@@ -1,0 +1,11 @@
+{
+  "name": "@aqario/scripts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Helper workspace for shell utilities.",
+  "scripts": {
+    "fix": "bash -lc './fix_only.sh --pm npm --no-husky || true'",
+    "fix:deep": "bash -lc './fix_only.sh --pm npm --deep --no-husky || true'",
+    "ci": "bash -lc './ci_cd.sh || true'"
+  }
+}

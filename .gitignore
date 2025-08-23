@@ -1,0 +1,29 @@
+# archived / heavy projects (خرجناهم أصلاً)
+_archive/
+frontend/
+frontend_backup/
+KMT_LAND_PROPERTIES/
+Kmt-land-properties/
+my-turborepo/
+property-platform/
+Kmtland_env/
+
+# env & logs & runtime
+.env
+.env.*
+*.env
+logs/
+*.log
+npm-debug.log*
+
+# node / python caches
+node_modules/
+.next/
+__pycache__/
+*.pyc
+dist/
+build/
+
+# editor
+.vscode/
+.DS_Store
