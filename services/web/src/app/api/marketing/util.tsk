@@ -1,0 +1,88 @@
+import fs from "node:fs";
+import path from "node:path";
+
+export const ROOT = process.env.HOME ? path.join(process.env.HOME, "Aqario") : process.cwd();
+export const MKT = path.join(ROOT, "services", "marketing");
+export const SRC = path.join(MKT, "leads.csv");
+export const OUT = path.join(MKT, "exports");
+
+export function ensureDirs() {
+  if (!fs.existsSync(MKT)) fs.mkdirSync(MKT, { recursive: true });
+  if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
+  if (!fs.existsSync(SRC)) {
+    fs.writeFileSync(SRC, "full_name,email,phone,country,city,tag\n", "utf-8");
+  }
+}
+
+export function tokenOK(params: URLSearchParams) {
+  const t = process.env.ADMIN_TOKEN;
+  return !t || params.get("token") === t;
+}
+
+export function tsName(prefix: string) {
+  const ts = new Date().toISOString().replace(/[:T]/g,"-").slice(0,19);
+  return `${prefix}_${ts}.csv`;
+}
+
+export function normPhone(s: string) {
+  const digits = (s || "").replace(/\D+/g,"");
+  if (!digits) return "";
+  if (digits.startsWith("00")) return digits.slice(2);
+  if (digits.startsWith("0")) return "2" + digits; // مثال لمصر: 02... -> 202...
+  return digits;
+}
+
+export function splitName(full: string) {
+  const p = (full||"").trim().split(/\s+/);
+  if (!p.length) return ["",""];
+  if (p.length===1) return [p[0], ""];
+  return [p[0], p.slice(1).join(" ")];
+}
+
+export function latestExport(prefix?: "facebook" | "snapchat") {
+  ensureDirs();
+  if (!fs.existsSync(OUT)) return null;
+  const files = fs.readdirSync(OUT).filter(f => f.endsWith(".csv"));
+  const filtered = prefix
+    ? files.filter(f => prefix === "facebook" ? f.includes("facebook_custom_audience") : f.includes("snapchat_customer_list"))
+    : files;
+  if (!filtered.length) return null;
+  const full = filtered
+    .map(f => ({ f, m: fs.statSync(path.join(OUT, f)).mtimeMs }))
+    .sort((a,b)=> b.m - a.m)[0].f;
+  return path.join(OUT, full);
+}
+
+export function appendLeadRow(row: {full_name?:string; email?:string; phone?:string; country?:string; city?:string; tag?:string}) {
+  ensureDirs();
+  const csv = [
+    row.full_name ?? "",
+    row.email ?? "",
+    row.phone ?? "",
+    row.country ?? "",
+    row.city ?? "",
+    row.tag ?? "",
+  ].map(x => (x??"").toString().replace(/[\r\n,]+/g," ").trim()).join(",");
+  fs.appendFileSync(SRC, `\n${csv}`);
+}
+
+export function readLeads() {
+  ensureDirs();
+  if (!fs.existsSync(SRC)) return [];
+  const txt = fs.readFileSync(SRC, "utf-8").trim();
+  if (!txt) return [];
+  const [hdr, ...rows] = txt.split(/\r?\n/);
+  const cols = hdr.split(",");
+  const idx = (k: string) => cols.indexOf(k);
+  return rows.map(line => {
+    const p = line.split(",");
+    return {
+      full_name: p[idx("full_name")],
+      email: p[idx("email")],
+      phone: p[idx("phone")],
+      country: p[idx("country")],
+      city: p[idx("city")],
+      tag: p[idx("tag")],
+    };
+  });
+}

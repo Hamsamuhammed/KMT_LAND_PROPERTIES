@@ -1,0 +1,6 @@
+... (كما أرسلته لك سابقًا)
+Also ensure:
+- /services/marketing exists with leads.csv header present.
+- Build Next routes under /services/web/src/app/api/marketing/**
+- Marketing page at /dashboard/marketing builds and runs.
+- If any import/fs path missing, create directories and stubs automatically.

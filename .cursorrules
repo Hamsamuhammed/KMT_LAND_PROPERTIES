@@ -1,0 +1,29 @@
+You are refactoring a full-stack monorepo. Primary brand = "Aqario". Replace all occurrences of previous names with "Aqario".
+
+Goals:
+- Web = Next.js App Router in services/web with src/app/** structure (layout.tsx, globals.css, page.tsx exist and compile).
+- API = Express TS (services/api) listening on :4000 with GET /api/health and /api/properties.
+- Web dev on :3000 and proxies /api/* → http://localhost:4000 via rewrites or middleware.
+- PM2 processes named "aqario-api" and "aqario-web".
+- npm scripts work headlessly.
+
+Quality:
+- Fix TypeScript/ESLint errors automatically.
+- If import missing, create minimal stub.
+- If middleware/rewrites missing, add rewrites in next.config.mjs.
+- If env missing, create .env.local with sensible defaults.
+- Never break the paths we added in this conversation.
+
+Tasks to keep consistent:
+1) Ensure /services/web/src/app/dashboard/status/page.tsx renders and builds.
+2) Ensure the API routes we added are reachable at:
+   - /api/logs/live (SSE, Node runtime)
+   - /api/logs/download
+   - /api/status/text
+   - /api/status/json
+   - /api/admin/run-all (POST)
+   - /api/admin/fix-perms (POST)
+   - /api/admin/clear-cache (POST)
+3) On missing packages, add them automatically.
+
+When asked to “fix all errors”, run a project-wide organize imports and create any missing directories.
