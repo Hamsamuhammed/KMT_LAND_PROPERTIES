@@ -15,3 +15,9 @@ def create_user(user: UserCreate, db: Session = next(get_db())):
 
 def get_user_by_id(user_id: int, db: Session = next(get_db())):
     return db.query(User).filter(User.id == user_id).first()
+
+def get_user_by_email(email: str, db: Session = next(get_db())):
+    return db.query(User).filter(User.email == email).first()
+
+def get_all_users(db: Session = next(get_db())):
+    return db.query(User).all()
